@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<style>
+    body {
+        background-image: url("{% static 'image/bg.jpg' %}");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        height: 100vh;
+    }
+    .home-container {
+        display: flex;
+        height: 100vh;
+        padding-top:190px;
+        padding-left: 60px;
+    }
+
+    .home-content {
+        color: white;
+        max-width: 500px;
+    }
+
+    .home-content h1 {
+        font-size: 50px;
+        font-weight: bold;
+    }
+
+    .home-content p {
+        font-size: 18px;
+        margin-top: 15px;
+    }
+
+    .btn-custom {
+        margin-top: 20px;
+        margin-right: 10px;
+    }
+
+</style>
+
+<div class="home-container">
+    <div class="home-content">
+
+        <h1>Recipe Hub</h1>
+
+        <p>
+            Discover, create, and manage your favorite recipes all in one place.
+            Explore delicious dishes from different cuisines, share your cooking
+            experience, and organize your meals effortlessly.
+        </p>
+
+    </div>
+</div>
+
+{% endblock %}
+
+

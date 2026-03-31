@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5 p-5 w-50 border border-2 border-light text-dark">
+<h2 class="text-light text-center">DETAILS RECIPE</h2>
+
+    <div class="card mb-3">
+        <h2 class="card-title text-center">{{recipe.name}}</h2>
+  <img src="{{recipe.image.url}}" class="card-img-top" alt="..." height="600px" width="200px">
+  <div class="card-body">
+            <p class="card-text text-start"><b>Ingredients : </b>{{recipe.ingredients}}</p>
+        <p class="card-text text-start"><b>Instructions : </b>{{recipe.instructions}}</p>
+          <p class="card-text text-start"><b>Cuisine : </b>{{recipe.cuisine}}</p>
+          <p class="card-text text-start"><b>MealType : </b>{{recipe.mealType}}</p>
+      {% if user.is_superuser == False %}
+      <div class="d-flex justify-content-evenly">
+             <a class="btn btn-danger" href="{% url 'Review' recipe.id %}">ADD REVIEW</a>
+         </div>
+      {% endif %}
+  </div>
+         {% if user.is_authenticated %}
+    {% if user.is_superuser == False %}
+        <div class="container mt-3 p-5 w-100 ">
+            <h4>Reviews</h4>
+            <ol>
+            {% for j in recipe.reviews.all %}
+        <li>Rating : {{j.rating}} | Comments : {{j.comments}}</li>
+                {% empty %}
+                <p>No reviews</p>
+        {% endfor %}
+
+            </ol>
+
+        </div>
+        {% endif %}
+        {% endif %}
+</div>
+</div>
+{% endblock %}
